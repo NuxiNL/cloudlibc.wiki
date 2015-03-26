@@ -1,0 +1,79 @@
+It is strongly advised that the following libraries are also installed. These libraries are needed to make all C and C++ language features work. The libraries have to be built and installed in the order given below.
+
+# libc++
+
+TODO(edje): Finish upstreaming all of the patches needed to build libc++.
+
+The first library that can be built and installed is libc++, which provides an implementation of the C++ Standard Library.
+
+```sh
+# Check out the libc++ and libc++abi sources.
+svn co http://llvm.org/svn/llvm-project/libcxx/trunk libcxx
+svn co http://llvm.org/svn/llvm-project/libcxxabi/trunk libcxxabi
+
+# Preparation: install the libc++abi headers, as libc++ depends on them.
+sudo install -m 444 libcxxabi/include/{__cxxabi_config,cxxabi}.h \
+    /usr/local/cloudabi/x86_64-unknown-cloudabi/include
+
+# Build libc++.
+mkdir build
+cd build
+cmake ../libcxx \
+    -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/cloudabi/x86_64-unknown-cloudabi \
+    -DCMAKE_C_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-cc \
+    -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++ \
+    -DLIBCXX_ENABLE_SHARED=OFF
+make
+
+# Install libc++.
+sudo make install
+```
+
+# libc++abi
+
+TODO(edje): Finish upstreaming all of the patches needed to build libc++abi.
+
+After installing libc++, we can build libc++abi. libc++abi implements low-level intrinsics that are needed to make C++ language features such as run-time type information and exception handling work.
+
+```sh
+# Check out the libc++abi sources.
+svn co http://llvm.org/svn/llvm-project/libcxxabi/trunk libcxxabi
+
+# Build libc++abi.
+cmake \
+    -DLLVM_CONFIG=/usr/local/cloudabi/bin/llvm-config \
+    -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/cloudabi/x86_64-unknown-cloudabi \
+    -DCMAKE_C_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-cc \
+    -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++ \
+    -DLIBCXXABI_ENABLE_SHARED=OFF \
+    -DLIBCXXABI_USE_LLVM_UNWINDER=YES
+make
+
+# Install libc++abi.
+sudo make install
+```
+
+# compiler-rt
+
+Finally we can install the compiler-rt library. compiler-rt provides implementations for all of the C language intrinsics functions, such as fallbacks for mathematical operations that are not supported by the CPU.
+
+```sh
+# Check out the compiler-rt sources.
+svn co http://llvm.org/svn/llvm-project/compiler-rt/trunk compiler-rt
+
+# Build compiler-rt.
+mkdir build
+cd build
+cmake ../compiler-rt \
+    -DLLVM_CONFIG=/usr/local/cloudabi/bin/llvm-config \
+    -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/cloudabi/x86_64-unknown-cloudabi \
+    -DCMAKE_C_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-cc \
+    -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++ \
+    -DCMAKE_SYSTEM_NAME=CloudABI
+make
+
+# Install compiler-rt.
+sudo make install
+sudo mv /usr/local/cloudabi/x86_64-unknown-cloudabi/lib/cloudabi/libclang_rt.builtins-x86_64.a \
+    /usr/local/cloudabi/x86_64-unknown-cloudabi/lib/libcompiler_rt.a
+```
