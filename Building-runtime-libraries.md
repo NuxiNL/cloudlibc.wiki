@@ -40,6 +40,7 @@ After installing libc++, we can build libc++abi. libc++abi implements low-level 
 svn co http://llvm.org/svn/llvm-project/libcxxabi/trunk libcxxabi
 
 # Build libc++abi.
+cd libcxxabi
 cmake \
     -DLLVM_CONFIG=/usr/local/cloudabi/bin/llvm-config \
     -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/cloudabi/x86_64-unknown-cloudabi \
