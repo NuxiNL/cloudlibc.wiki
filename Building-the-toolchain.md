@@ -1,8 +1,6 @@
-# Building the toolchain
-
 Nuxi CloudABI uses Clang as its C/C++ compiler. GNU Binutils is used for linking. This article describes how these two packages can be built to target CloudABI. Both packages can be installed independently. They share no compile-time dependencies.
 
-## Clang
+# Clang
 
 Clang supports CloudABI as of SVN revision 233269. Clang 3.7 shall be the first release to include CloudABI support by default. Clang can be installed as follows:
 
@@ -26,6 +24,6 @@ Clang supports CloudABI as of SVN revision 233269. Clang 3.7 shall be the first 
 
 Once finished, the `x86_64-unknown-cloudabi-cc` and `x86_64-unknown-cloudabi-c++` tools can be used to build C and C++ code, respectively. The regular `clang` and `clang++` tools should not be used, as they target the host operating system instead.
 
-## GNU Binutils
+# GNU Binutils
 
 TODO(edje): Get the fixes for GNU Binutils upstreamed first.
