@@ -2,7 +2,7 @@ Nuxi CloudABI uses Clang as its C/C++ compiler. GNU Binutils is used for linking
 
 # Clang
 
-Clang supports CloudABI as of SVN revision 233269. Clang 3.7 shall be the first release to include CloudABI support by default. Clang can be installed as follows:
+Clang supports CloudABI as of SVN revision 233299. Clang 3.7 shall be the first release to include CloudABI support by default. Clang can be installed as follows:
 
     # Check out the LLVM and Clang sources.
     svn co http://llvm.org/svn/llvm-project/llvm/trunk llvm
