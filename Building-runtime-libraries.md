@@ -11,10 +11,6 @@ The first library that can be built and installed is libc++, which provides an i
 svn co http://llvm.org/svn/llvm-project/libcxx/trunk libcxx
 svn co http://llvm.org/svn/llvm-project/libcxxabi/trunk libcxxabi
 
-# Preparation: install the libc++abi headers, as libc++ depends on them.
-sudo install -m 444 libcxxabi/include/{__cxxabi_config,cxxabi}.h \
-    /usr/local/cloudabi/x86_64-unknown-cloudabi/include
-
 # Build libc++.
 mkdir build
 cd build
@@ -22,7 +18,9 @@ cmake ../libcxx \
     -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/cloudabi/x86_64-unknown-cloudabi \
     -DCMAKE_C_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-cc \
     -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++ \
-    -DLIBCXX_ENABLE_SHARED=OFF
+    -DLIBCXX_ENABLE_SHARED=OFF \
+    -DLIBCXX_CXX_ABI=libcxxabi \
+    -DLIBCXX_CXX_ABI_INCLUDE_PATHS=`pwd`/../libcxxabi/include
 make
 
 # Install libc++.
