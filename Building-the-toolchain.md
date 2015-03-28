@@ -28,4 +28,24 @@ Once finished, the `x86_64-unknown-cloudabi-cc` and `x86_64-unknown-cloudabi-c++
 
 # GNU Binutils
 
-TODO(edje): Get the fixes for GNU Binutils upstreamed first.
+TODO(edje): Get the fixes for GNU Binutils upstreamed.
+
+GNU Binutils can be built as follows:
+
+```sh
+# Check out the GNU Binutils sources.
+git clone git://sourceware.org/git/binutils-gdb.git
+
+# Build GNU Binutils.
+mkdir build
+cd build
+../binutils-gdb/configure \
+    --target=x86_64-unknown-cloudabi \
+    --prefix=/usr/local/cloudabi \
+    --disable-gdb \
+    --disable-nls
+make
+
+# Install GNU Binutils.
+make install
+```
