@@ -28,9 +28,7 @@ Once finished, the `x86_64-unknown-cloudabi-cc` and `x86_64-unknown-cloudabi-c++
 
 # GNU Binutils
 
-TODO(edje): Get the fixes for GNU Binutils upstreamed.
-
-GNU Binutils can be built as follows:
+GNU Binutils supports CloudABI out of the box as of 2015-03-31. GNU Binutils can be built and installed as follows:
 
 ```sh
 # Check out the GNU Binutils sources.
