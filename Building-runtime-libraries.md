@@ -32,7 +32,8 @@ sudo make install
 After installing libc++, we can build libc++abi. libc++abi implements low-level intrinsics that are needed to make C++ language features such as run-time type information and exception handling work. libc++ supports CloudABI out of the box as of SVN revision 233676.
 
 ```sh
-# Check out the libc++abi sources.
+# Check out the libc++ and libc++abi sources.
+svn co http://llvm.org/svn/llvm-project/libcxx/trunk libcxx
 svn co http://llvm.org/svn/llvm-project/libcxxabi/trunk libcxxabi
 
 # Build libc++abi.
@@ -43,7 +44,8 @@ cmake \
     -DCMAKE_C_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-cc \
     -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++ \
     -DLIBCXXABI_ENABLE_SHARED=OFF \
-    -DLIBCXXABI_USE_LLVM_UNWINDER=YES
+    -DLIBCXXABI_USE_LLVM_UNWINDER=YES\
+    -DLIBCXXABI_LIBCXX_INCLUDES=`pwd`/../libcxx/include
 make
 
 # Install libc++abi.
