@@ -45,5 +45,5 @@ cd build
 make  # Or 'gmake' on FreeBSD.
 
 # Install GNU Binutils.
-make install
+sudo make install
 ```
