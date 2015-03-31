@@ -42,7 +42,7 @@ cd build
     --prefix=/usr/local/cloudabi \
     --disable-gdb \
     --disable-nls
-make
+make  # Or 'gmake' on FreeBSD.
 
 # Install GNU Binutils.
 make install
