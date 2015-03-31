@@ -29,9 +29,7 @@ sudo make install
 
 # libc++abi
 
-TODO(edje): Finish upstreaming all of the patches needed to build libc++abi.
-
-After installing libc++, we can build libc++abi. libc++abi implements low-level intrinsics that are needed to make C++ language features such as run-time type information and exception handling work.
+After installing libc++, we can build libc++abi. libc++abi implements low-level intrinsics that are needed to make C++ language features such as run-time type information and exception handling work. libc++ supports CloudABI out of the box as of SVN revision 233676.
 
 ```sh
 # Check out the libc++abi sources.
