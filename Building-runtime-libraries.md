@@ -83,7 +83,6 @@ Finally we can install libunwind. libunwind implements a stack unwinder, needed 
 ```sh
 # Check out the libunwind and libc++abi sources.
 svn co http://llvm.org/svn/llvm-project/libunwind/trunk libunwind
-svn co http://llvm.org/svn/llvm-project/libcxxabi/trunk libcxxabi
 
 # Build libunwind.
 mkdir build
