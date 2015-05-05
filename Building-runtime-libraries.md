@@ -63,7 +63,6 @@ svn co http://llvm.org/svn/llvm-project/compiler-rt/trunk compiler-rt
 mkdir build
 cd build
 cmake ../compiler-rt \
-    -DLLVM_CONFIG=/usr/local/cloudabi/bin/llvm-config \
     -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/cloudabi/x86_64-unknown-cloudabi \
     -DCMAKE_C_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-cc \
     -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++ \
