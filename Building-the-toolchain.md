@@ -43,7 +43,7 @@ cd build
     --disable-gdb \
     --disable-nls \
     --disable-werror
-make  # Or 'gmake' on FreeBSD.
+make -j6  # Or 'gmake -j6' on FreeBSD.
 
 # Install GNU Binutils.
 sudo make install
