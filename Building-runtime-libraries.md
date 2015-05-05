@@ -49,11 +49,12 @@ make
 
 # Install libc++abi.
 sudo make install
+sudo ln -s c++/v1/__cxxabi_config.h /usr/local/cloudabi/x86_64-unknown-cloudabi/include
 ```
 
 # compiler-rt
 
-Finally we can install the compiler-rt library. compiler-rt provides implementations for all of the C language intrinsics functions, such as fallbacks for mathematical operations that are not supported by the CPU.
+We can now install the compiler-rt library. compiler-rt provides implementations for all of the C language intrinsics functions, such as fallbacks for mathematical operations that are not supported by the CPU.
 
 ```sh
 # Check out the compiler-rt sources.
@@ -74,3 +75,21 @@ sudo make install
 sudo ln -sf cloudabi/libclang_rt.builtins-x86_64.a \
     /usr/local/cloudabi/x86_64-unknown-cloudabi/lib/libcompiler_rt.a
 ```
+
+# libunwind
+
+Finally we can install libunwind. libunwind implements a stack unwinder, needed to perform C++ exception handling.
+
+```sh
+# Check out the libunwind and libc++abi sources.
+svn co http://llvm.org/svn/llvm-project/libunwind/trunk libunwind
+svn co http://llvm.org/svn/llvm-project/libcxxabi/trunk libcxxabi
+
+# Build libunwind.
+mkdir build
+cd build
+cmake ../libunwind \
+    -DLLVM_CONFIG=/usr/local/cloudabi/bin/llvm-config \
+    -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/cloudabi/x86_64-unknown-cloudabi \
+    -DCMAKE_C_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-cc \
+    -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++
