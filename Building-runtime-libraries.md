@@ -92,6 +92,8 @@ cmake ../libunwind \
     -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/cloudabi/x86_64-unknown-cloudabi \
     -DCMAKE_C_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-cc \
     -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++ \
+    -DCMAKE_SYSTEM_NAME=CloudABI \
+    -DUNIX=YES \
     -DLIBUNWIND_ENABLE_SHARED=OFF
 make
 
