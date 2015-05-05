@@ -44,7 +44,7 @@ cmake \
     -DCMAKE_C_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-cc \
     -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++ \
     -DLIBCXXABI_ENABLE_SHARED=OFF \
-    -DLIBCXXABI_USE_LLVM_UNWINDER=YES\
+    -DLIBCXXABI_USE_LLVM_UNWINDER=YES \
     -DLIBCXXABI_LIBCXX_INCLUDES=`pwd`/../libcxx/include
 make
 
