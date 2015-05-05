@@ -92,4 +92,10 @@ cmake ../libunwind \
     -DLLVM_CONFIG=/usr/local/cloudabi/bin/llvm-config \
     -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/cloudabi/x86_64-unknown-cloudabi \
     -DCMAKE_C_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-cc \
-    -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++
+    -DCMAKE_CXX_COMPILER=/usr/local/cloudabi/bin/x86_64-unknown-cloudabi-c++ \
+    -DLIBCXXABI_ENABLE_SHARED=OFF
+make
+
+# Install libunwind.
+sudo make install
+```
