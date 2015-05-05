@@ -71,6 +71,6 @@ make
 
 # Install compiler-rt.
 sudo make install
-sudo mv /usr/local/cloudabi/x86_64-unknown-cloudabi/lib/cloudabi/libclang_rt.builtins-x86_64.a \
+sudo ln -sf cloudabi/libclang_rt.builtins-x86_64.a \
     /usr/local/cloudabi/x86_64-unknown-cloudabi/lib/libcompiler_rt.a
 ```
